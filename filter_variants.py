@@ -225,6 +225,7 @@ class ClinvarClassification(StrEnum):
     BENIGN = "Benign"
     LIKELY_BENIGN = "Likely benign"
     BENIGN_LIKELY_BENIGN = "Benign/Likely benign"
+    UNCERTAIN = "Uncertain significance"
 
 
 class ClinvarSupportClassification(StrEnum):
@@ -783,8 +784,9 @@ class ClinvarStage:
     """Filters that need ClinVar classifications, applied after the row filters.
 
     Two filters run here:
-    - ``clinvar_benign``: drop a variant that ClinVar classifies as Benign or
-      Likely benign.
+    - ``clinvar_benign``: drop a variant when all of its ClinVar
+      classifications are Benign, Likely benign, Benign/Likely benign, or
+      Uncertain significance.
     - ``high_ppdb_not_pathogenic``: drop a variant seen at least
       ``min_removed_ppdb_count`` times in the global PPDB when its label is not
       Pathogenic or LikelyPathogenic and ClinVar does not say Uncertain
